@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- The guide, "Its place in the world" -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HardBurn.HB_WorldDef[defName="HB_World"]/roles</xpath>
+    <value>
+      <li>
+        <station>HBX_StationKind_Chandlery</station>
+        <draw>1.2</draw>
+        <makes><li>Food</li></makes>
+        <needs><li>Parts</li></needs>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- "Ships that live in the world" -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HardBurn.HB_WorldDef[defName="HB_World"]/fleet/li[trade="Hauler"]/classes</xpath>
+    <value><li>HBX_ProvisionBoat</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HardBurn.HB_WorldDef[defName="HB_World"]/fleet/li[trade="Pirate"]/classes</xpath>
+    <value><li>HBX_Snapper</li></value>
+  </Operation>
+
+  <!-- "A part for the ship": the shipyard sells it -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="HB_Station_Shipyard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef"><thingDef>HBX_LightCannon</thingDef><countRange>0~1</countRange></li>
+    </value>
+  </Operation>
+
+</Patch>

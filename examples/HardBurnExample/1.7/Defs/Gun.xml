@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The guide, "A part for the ship" -->
+  <ThingDef ParentName="HB_ShipWeaponBase">
+    <defName>HBX_LightCannon</defName>
+    <label>light cannon</label>
+    <description>A small turret gun with a short range. It takes railgun slugs.</description>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsSecurity</li></thingCategories>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/HB/TurretRailgun_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawRotated>false</drawRotated>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/HB/TurretRailgun_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>3500</WorkToBuild>
+      <Mass>100</Mass>
+    </statBases>
+    <costList>
+      <Steel>140</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>350</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>12</fuelCapacity>
+        <fuelFilter><thingDefs><li>HB_Ammo_Slug</li></thingDefs></fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <fuelLabel>Slugs</fuelLabel>
+        <fuelGizmoLabel>Magazine</fuelGizmoLabel>
+        <outOfFuelMessage>Out of slugs</outOfFuelMessage>
+        <factorByDifficulty>false</factorByDifficulty>
+      </li>
+      <li Class="HardBurn.CompProperties_HBShipWeapon">
+        <role>Kinetic</role>
+        <projectile>HBX_Slug_Light</projectile>
+        <fireSound>HBX_Shot_LightCannon</fireSound>
+        <topTexPath>Things/Building/HB/TurretRailgun_Top</topTexPath>
+        <topDrawSize>(2.4,2.4)</topDrawSize>
+        <muzzleSpeed>4000</muzzleSpeed>
+        <cooldownSeconds>4</cooldownSeconds>
+        <sigmaMilliradians>0.2</sigmaMilliradians>
+        <maxRangeKm>35</maxRangeKm>
+        <arcHalfWidthDeg>135</arcHalfWidthDeg>
+        <heatPerShotMJ>1.5</heatPerShotMJ>
+        <encounterPoints>40</encounterPoints>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- "What it fires" -->
+  <HardBurn.HB_ProjectileDef>
+    <defName>HBX_Slug_Light</defName>
+    <label>light slug</label>
+    <description>A 25 mm slug.</description>
+    <penetrationMm>70</penetrationMm>
+    <massKg>0.8</massKg>
+    <speed>4000</speed>
+    <calibreMm>25</calibreMm>
+    <spallFragments>6</spallFragments>
+    <pawnDamage>40~90</pawnDamage>
+  </HardBurn.HB_ProjectileDef>
+
+  <!-- "A sound" -->
+  <SoundDef>
+    <defName>HBX_Shot_LightCannon</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>HB/RailgunShot</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>40~45</volumeRange>
+        <pitchRange>1.15~1.25</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The guide, "One, worked through" -->
+  <HardBurn.HB_StoryDef>
+    <defName>MyMod_TheLetter</defName>
+    <title>A letter for {HOME}</title>
+    <speaker>SHIP</speaker>                     <!-- whose words the steps are, unless they say otherwise -->
+    <start>
+      <on>HB_On_Contact</on>                    <!-- a ship has come up on our sensors -->
+      <chance>0.2</chance>
+      <againDays>60</againDays>
+    </start>
+
+    <cast>
+      <li>
+        <id>SHIP</id>
+        <kind>Ship</kind>
+        <fromEvent>true</fromEvent>             <!-- the ship the event was about -->
+        <trades><li>Prospector</li></trades>
+        <lost>sad</lost>                        <!-- she's lost: we still have the letter -->
+      </li>
+      <li>
+        <id>HOME</id>
+        <kind>Station</kind>
+        <homeOf>SHIP</homeOf>
+        <lost>over</lost>                       <!-- the station shuts: it ends, and nothing's said -->
+      </li>
+    </cast>
+
+    <steps>
+      <li>
+        <id>ask</id>                            <!-- the first step is where it starts -->
+        <text>{SHIPCAPTAIN}, the {SHIP}. You wouldn't be going by {HOME}, would you? I've got a letter for my sister there, and I won't be back this side of the new year.</text>
+        <todo>Tell {SHIPCAPTAIN} whether we'll take the letter</todo>
+        <choices>
+          <li><label>We'll take it.</label><go>carry</go></li>
+          <li><label>We're not going that way.</label><declines>true</declines><go>over</go></li>
+        </choices>
+        <clock>1</clock>                        <!-- open for a day, then... -->
+        <late>over</late>
+      </li>
+      <li>
+        <id>carry</id>
+        <todo>Take the letter to {HOME}</todo>
+        <where>HOME</where>
+        <on><li><happens>HB_On_Docked</happens><who>HOME</who><go>delivered</go></li></on>
+        <clock>15</clock>
+        <late>forgotten</late>
+      </li>
+      <li>
+        <id>delivered</id>
+        <speaker>nobody</speaker>
+        <text>{SHIPCAPTAIN}'s sister read the letter twice, and asked us to say thank you.</text>
+        <does><li Class="HardBurn.StoryDo_Regard"><who>SHIP</who><amount>10</amount></li></does>
+        <end>true</end>
+      </li>
+      <li>
+        <id>forgotten</id>
+        <text>My sister never had that letter. You should have said no.</text>
+        <does><li Class="HardBurn.StoryDo_Regard"><who>SHIP</who><amount>-8</amount></li></does>
+        <end>true</end>
+      </li>
+      <li>
+        <id>sad</id>
+        <speaker>nobody</speaker>
+        <text>The {SHIP} is lost, and {SHIPCAPTAIN} with her. If we took a letter for {HOME}, we still have it.</text>
+        <go>over</go>
+      </li>
+    </steps>
+  </HardBurn.HB_StoryDef>
+
+</Defs>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The guide, "A big event" -->
+  <HardBurn.HB_StoryDef>
+    <defName>HBX_Story_Barge</defName>
+    <title>A barge breaks up near {PORT}</title>
+    <scale>Region</scale>
+    <speaker>MASTER</speaker>
+    <start>
+      <everyDays>40</everyDays>
+      <fromDay>15</fromDay>
+      <againDays>90</againDays>
+      <needs>
+        <li Class="HardBurn.StoryNeed_NoBusiness"><at>PORT</at></li>
+      </needs>
+    </start>
+
+    <cast>
+      <li>
+        <id>PORT</id>
+        <kind>Station</kind>
+        <within>9</within>
+        <random>true</random>
+        <lost>over</lost>
+        <turned>stay</turned>
+      </li>
+      <li>
+        <id>MASTER</id>
+        <kind>Resident</kind>
+        <at>PORT</at>
+        <roles><li>Boss</li></roles>
+        <lost>stay</lost>
+        <turned>stay</turned>
+      </li>
+    </cast>
+
+    <steps>
+      <li>
+        <id>warning</id>
+        <text>{MASTER} at {PORT}. An ore barge lost its tow last night and its back is broken. When it goes there will be scrap all over our approach. I can hire a sweeper to clear it, if somebody helps me pay.</text>
+        <todo>Tell {MASTER} whether we'll help pay for a sweeper</todo>
+        <where>PORT</where>
+        <choices>
+          <li>
+            <label>We'll pay half.</label>
+            <silver>300</silver>
+            <does><li Class="HardBurn.StoryDo_Regard"><who>MASTER</who><amount>12</amount></li></does>
+            <go>swept</go>
+          </li>
+          <li>
+            <label>We'll fly round it.</label>
+            <declines>true</declines>
+            <go>breaks</go>
+          </li>
+        </choices>
+        <clock>1.5</clock>
+        <late>breaks</late>
+      </li>
+      <li>
+        <id>breaks</id>
+        <after>0.5~1</after>
+        <speaker>nobody</speaker>
+        <text>The barge near {PORT} has broken up. Ships that cross the wreckage may lose a drive to it.</text>
+        <does>
+          <li Class="HardBurn.StoryDo_Condition"><kind>Debris</kind><at>PORT</at><days>6~8</days><radius>1.5</radius></li>
+          <li Class="HardBurn.StoryDo_Region"><force>Trade</force><by>-0.08</by><why>HBX_Barge</why><about>PORT</about></li>
+        </does>
+        <end>true</end>
+      </li>
+      <li>
+        <id>swept</id>
+        <after>1~2</after>
+        <speaker>nobody</speaker>
+        <text>A sweeper has cleared the barge away from {PORT}, and the approach is open.</text>
+        <does><li Class="HardBurn.StoryDo_Standing"><at>PORT</at><amount>4</amount><reason>paid for a sweeper at {PORT}</reason></li></does>
+        <end>true</end>
+      </li>
+    </steps>
+  </HardBurn.HB_StoryDef>
+
+</Defs>

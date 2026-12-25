@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HardBurn.HB_StoryEventDef>
+    <defName>HBXC_On_NewQuadrum</defName>
+    <label>a new quadrum</label>
+  </HardBurn.HB_StoryEventDef>
+
+  <HardBurn.HB_StoryDef>
+    <defName>HBXC_Story_Meals</defName>
+    <title>{HOME} is short of food</title>
+    <start>
+      <on>HBXC_On_NewQuadrum</on>
+      <chance>0.5</chance>
+      <againDays>30</againDays>
+    </start>
+    <cast>
+      <li><id>HOME</id><kind>Station</kind><within>6</within><lost>over</lost></li>
+    </cast>
+    <steps>
+      <li>
+        <id>ask</id>
+        <text>{HOME} is short of food until the next hauler comes, and has asked every ship nearby for some.</text>
+        <todo>Decide whether to send {HOME} any food</todo>
+        <choices>
+          <li>
+            <label>Send ten survival meals.</label>
+            <needs><li Class="HardBurnExampleCode.StoryNeed_Meals"><count>10</count></li></needs>
+            <does>
+              <li Class="HardBurnExampleCode.StoryDo_TakeMeals"><count>10</count></li>
+              <li Class="HardBurn.StoryDo_Standing"><at>HOME</at><amount>5</amount><reason>sent {HOME} food</reason></li>
+            </does>
+            <go>over</go>
+          </li>
+          <li><label>We have none to spare.</label><declines>true</declines><go>over</go></li>
+        </choices>
+        <clock>2</clock>
+        <late>over</late>
+      </li>
+    </steps>
+  </HardBurn.HB_StoryDef>
+
+</Defs>

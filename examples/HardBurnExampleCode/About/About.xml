@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Hard Burn example (code)</name>
+  <author>You</author>
+  <packageId>yourname.hardburnexamplecode</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>cjessop.hardburn</packageId>
+      <displayName>Hard Burn</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter><li>cjessop.hardburn</li></loadAfter>
+  <description>The C# examples in Hard Burn's modding guide.</description>
+</ModMetaData>

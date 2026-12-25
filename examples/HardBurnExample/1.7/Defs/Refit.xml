@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The guide, "A refit" -->
+  <HardBurn.HB_RefitDef>
+    <defName>HBX_Refit_Lagging</defName>
+    <label>reactor lagging</label>
+    <description>The yard wraps the reactor in heat shielding. It gives off less heat and makes a little less power.</description>
+    <tradeOff>Less power from the same reactor.</tradeOff>
+    <part>Reactor</part>
+    <adjective>lagged</adjective>
+    <partLabel>reactor</partLabel>
+    <partLabelPlural>reactors</partLabelPlural>
+    <effectLine>-20% waste heat, -5% power</effectLine>
+    <order>50</order>
+    <callOutFee>250</callOutFee>
+    <pricePerPart>400</pricePerPart>
+    <baseHours>2</baseHours>
+    <hoursPerPart>5</hoursPerPart>
+    <valuePerPart>250</valuePerPart>
+    <reactorHeatFactor>0.8</reactorHeatFactor>
+    <powerFactor>0.95</powerFactor>
+  </HardBurn.HB_RefitDef>
+
+</Defs>

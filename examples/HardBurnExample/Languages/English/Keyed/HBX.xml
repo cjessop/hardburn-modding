@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The reason for StoryDo_Region's why: "HB_Region_Why_" and what's in the def. {0} is what about names. -->
+  <HB_Region_Why_HBX_Barge>A barge broke up near {0}</HB_Region_Why_HBX_Barge>
+</LanguageData>

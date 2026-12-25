@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The guide, "A section for the yard to bolt on" -->
+  <HardBurn.HB_ShipSectionDef>
+    <defName>HBX_Section_Chapel</defName>
+    <label>chapel</label>
+    <description>Two benches and a lectern.</description>
+    <use>A small chapel.</use>
+    <order>200</order>
+    <rows>
+      <li>.#####.</li>
+      <li>##+L+##</li>
+      <li>#+++++#</li>
+      <li>#h+bb+#</li>
+      <li>###D###</li>
+    </rows>
+    <legend>
+      <li><key>L</key><thing>Lectern</thing><stuff>Steel</stuff><rotation>2</rotation></li>
+      <li><key>b</key><thing>Couch</thing><stuff>Cloth</stuff></li>
+      <li><key>h</key><thing>Heater</thing></li>
+    </legend>
+    <fittings>
+      <li><thing>WallLamp</thing><at>(2, 1)</at></li>
+      <li><thing>OxygenPump</thing><at>(5, 2)</at><rotation>1</rotation></li>
+    </fittings>
+    <floor>MetalTile</floor>
+  </HardBurn.HB_ShipSectionDef>
+
+</Defs>

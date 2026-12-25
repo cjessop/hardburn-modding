@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The guide, "A ship" -->
+  <HardBurn.HB_ShipClassDef>
+    <defName>HBX_Snapper</defName>
+    <label>snapper</label>
+    <description>A pirate boat with one gun, a good drive and very little armour.</description>
+    <hullDef>GravshipHull</hullDef>
+    <livery>HB_Livery_Pirate</livery>
+    <doctrine>HBX_Doctrine_Snapper</doctrine>
+    <points>200</points>
+    <commonality>0.6</commonality>
+    <thrustG>3.2</thrustG>
+    <maxG>4</maxG>
+    <sensorStrengthKm>8</sensorStrengthKm>
+    <escapeSeconds>60</escapeSeconds>
+    <crew>
+      <li><kind>Pirate</kind><count>2</count></li>
+      <li><kind>Mercenary_Gunner</kind><count>1</count></li>
+    </crew>
+    <blueprint>
+      <li>########.......</li>
+      <li>#++++++#####...</li>
+      <li>#++++T+#++++##.</li>
+      <li>#++++++#+B+++##</li>
+      <li>#++R+++D+++++P#</li>
+      <li>#++++++#++G++##</li>
+      <li>#w++++m#1+++##.</li>
+      <li>#++++++#####...</li>
+      <li>########.......</li>
+    </blueprint>
+    <legend>
+      <li><key>R</key><thing>HB_FusionReactor</thing></li>
+      <li><key>T</key><thing>HB_AirReserveTank</thing><rotation>0</rotation></li>
+      <li><key>B</key><thing>PilotConsole</thing><rotation>0</rotation></li>
+      <li><key>G</key><thing>HB_TurretRailgun</thing></li>
+      <li><key>P</key><thing>HB_PDC</thing></li>
+      <li><key>w</key><thing>Bed</thing><stuff>Steel</stuff></li>
+      <li><key>m</key><thing>ShelfSmall</thing><stuff>Steel</stuff><contents>MealSurvivalPack</contents><contentsCount>6</contentsCount></li>
+      <li><key>1</key><thing>ShelfSmall</thing><stuff>Steel</stuff><rotation>2</rotation><contents>HB_Ammo_Slug</contents><contentsCount>4</contentsCount></li>
+    </legend>
+  </HardBurn.HB_ShipClassDef>
+
+  <!-- "How she fights" -->
+  <HardBurn.HB_DoctrineDef>
+    <defName>HBX_Doctrine_Snapper</defName>
+    <label>snapper</label>
+    <description>Stays at half its gun's range and leaves early.</description>
+    <preferredRangeFraction>0.5</preferredRangeFraction>
+    <retreatIntegrity>0.7</retreatIntegrity>
+    <surrenderIntegrity>0.35</surrenderIntegrity>
+    <surrenderCrew>0.4</surrenderCrew>
+    <targetPriority>
+      <li>Drive</li>
+      <li>Weapons</li>
+    </targetPriority>
+  </HardBurn.HB_DoctrineDef>
+
+  <!-- "A ship that calls on us" -->
+  <HardBurn.HB_ShipClassDef>
+    <defName>HBX_ProvisionBoat</defName>
+    <label>provision boat</label>
+    <description>A slow boat that sells food to ships.</description>
+    <hullDef>GravshipHull</hullDef>
+    <livery>HB_Livery_Trader</livery>
+    <doctrine>HB_Doctrine_Trader</doctrine>
+    <hostile>false</hostile>
+    <traderKind>HBX_Trader_Provisions</traderKind>
+    <points>200</points>
+    <commonality>0.5</commonality>
+    <fireControl>false</fireControl>
+    <thrustG>1.2</thrustG>
+    <maxG>2</maxG>
+    <crew>
+      <li><kind>Villager</kind><count>3</count></li>
+    </crew>
+    <blueprint>
+      <li>######################..</li>
+      <li>#++++++#++++++++#++++##.</li>
+      <li>#++++T+#+1++1+++#++++++#</li>
+      <li>#++R+++#++++++++#+B++++#</li>
+      <li>#++++++D++++++++D+++++P#</li>
+      <li>#++++++#+1++1+++#++++++#</li>
+      <li>#w+w+w+#++++++++#+S++++#</li>
+      <li>#++++++#+++++m++#++++##.</li>
+      <li>######################..</li>
+    </blueprint>
+    <legend>
+      <li><key>R</key><thing>HB_FusionReactor</thing></li>
+      <li><key>T</key><thing>HB_AirReserveTank</thing><rotation>0</rotation></li>
+      <li><key>B</key><thing>PilotConsole</thing><rotation>0</rotation></li>
+      <li><key>P</key><thing>HB_PDC</thing></li>
+      <li><key>S</key><thing>HB_SensorArray</thing></li>
+      <li><key>w</key><thing>Bed</thing><stuff>Steel</stuff><rotation>0</rotation></li>
+      <li><key>1</key><thing>Shelf</thing><stuff>Steel</stuff><rotation>0</rotation><contents>RawPotatoes</contents><contentsCount>75</contentsCount></li>
+      <li><key>m</key><thing>Shelf</thing><stuff>Steel</stuff><rotation>0</rotation><contents>MealSurvivalPack</contents><contentsCount>20</contentsCount></li>
+    </legend>
+  </HardBurn.HB_ShipClassDef>
+
+  <TraderKindDef>
+    <defName>HBX_Trader_Provisions</defName>
+    <label>provisioner</label>
+    <orbital>true</orbital>
+    <commonality>0</commonality>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef"><thingDef>Silver</thingDef><countRange>400~800</countRange></li>
+      <li Class="StockGenerator_SingleDef"><thingDef>MealSurvivalPack</thingDef><countRange>20~40</countRange></li>
+      <li Class="StockGenerator_SingleDef"><thingDef>RawPotatoes</thingDef><countRange>200~400</countRange></li>
+      <li Class="StockGenerator_BuySingleDef"><thingDef>Chemfuel</thingDef></li>
+    </stockGenerators>
+  </TraderKindDef>
+
+</Defs>
