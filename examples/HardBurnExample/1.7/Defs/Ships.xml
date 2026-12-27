@@ -40,6 +40,9 @@
       <li><key>m</key><thing>ShelfSmall</thing><stuff>Steel</stuff><contents>MealSurvivalPack</contents><contentsCount>6</contentsCount></li>
       <li><key>1</key><thing>ShelfSmall</thing><stuff>Steel</stuff><rotation>2</rotation><contents>HB_Ammo_Slug</contents><contentsCount>4</contentsCount></li>
     </legend>
+    <floors>
+      <li><key>B</key><floor>SterileTile</floor></li>
+    </floors>
   </HardBurn.HB_ShipClassDef>
 
   <!-- "How she fights" -->

@@ -31,11 +31,11 @@ Copy one into RimWorld's `Mods` folder, change the names and take out what you d
 ```xml
 <modDependencies>
   <li>
-    <packageId>cjessop.hardburn</packageId>
+    <packageId>cjessop.hardburnoverhaul</packageId>
     <displayName>Hard Burn</displayName>
   </li>
 </modDependencies>
-<loadAfter><li>cjessop.hardburn</li></loadAfter>
+<loadAfter><li>cjessop.hardburnoverhaul</li></loadAfter>
 ```
 
 **Names.** Put a prefix of your own before every `defName`. The examples use `HBX_`. Hard Burn's own is `HB_`, so leave that one alone. Its def types are written with the namespace: `<HardBurn.HB_ShipClassDef>`.
@@ -112,6 +112,14 @@ A part's letter goes on one cell, and the other cells it covers stay `+`. For a 
 | `contents`, `contentsCount` | What lies on it, for a shelf | nothing |
 
 Put in a reactor, a pilot console and an air tank. Couches, oxygen pumps, lamps, cables, lockers with patch kits and a fire-control console are added for you if the drawing has none.
+
+To give a room its own floor, list it in `floors` (needs Hard Burn 1.0.2). `key` is the letter of a part in that room, and the floor reaches to the walls and doors around it:
+
+```xml
+<floors>
+  <li><key>B</key><floor>SterileTile</floor></li>
+</floors>
+```
 
 To draw one in the game, build it as your own ship and use *Blueprint: export this map's ship as a ship class*, which writes the XML to the log.
 

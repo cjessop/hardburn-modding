@@ -6,10 +6,10 @@
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li>
-      <packageId>cjessop.hardburn</packageId>
+      <packageId>cjessop.hardburnoverhaul</packageId>
       <displayName>Hard Burn</displayName>
     </li>
   </modDependencies>
-  <loadAfter><li>cjessop.hardburn</li></loadAfter>
+  <loadAfter><li>cjessop.hardburnoverhaul</li></loadAfter>
   <description>The C# examples in Hard Burn's modding guide.</description>
 </ModMetaData>
